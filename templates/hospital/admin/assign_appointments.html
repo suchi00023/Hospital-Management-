@@ -1,0 +1,113 @@
+{% extends "hospital/admin_base.html" %}
+{% load static %}
+
+{% block content %}
+<h2 class="mb-4">Assign Appointments</h2>
+
+<ul class="nav nav-tabs mb-3" id="assignTabs" role="tablist">
+    <li class="nav-item">
+        <a class="nav-link active" id="pending-tab" data-toggle="tab" href="#pending" role="tab">Pending Appointments</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" id="denied-tab" data-toggle="tab" href="#denied" role="tab">Denied Appointments</a>
+    </li>
+</ul>
+
+<div class="tab-content" id="assignTabsContent">
+    <!-- ✅ Pending Appointments -->
+    <div class="tab-pane fade show active" id="pending" role="tabpanel">
+        {% if appointments %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Gender</th>
+                                <th>Symptoms</th>
+                                <th>Assign Doctor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in appointments %}
+                                <tr>
+                                    <td>{{ appt.first_name }} {{ appt.last_name }}</td>
+                                    <td>{{ appt.gender }}</td>
+                                    <td>{{ appt.symptoms }}</td>
+                                    <td>
+                                        <form method="post">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="appointment_id" value="{{ appt.id }}">
+                                            <select name="doctor" required class="form-control">
+                                                <option value="" disabled selected>Select Doctor</option>
+                                                {% for doc in doctors %}
+                                                    <option value="{{ doc.id }}">
+                                                        Dr. {{ doc.user.get_full_name }} ({{ doc.department.name }})
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                            <input type="date" name="appointment_date" class="form-control mt-2" required>
+                                            <input type="time" name="appointment_time" class="form-control mt-2" required>
+                                            <button type="submit" class="btn btn-primary btn-sm mt-2">Assign</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">No pending appointments.</div>
+        {% endif %}
+    </div>
+
+    <!--  Denied Appointments -->
+    <div class="tab-pane fade" id="denied" role="tabpanel">
+        {% if denied_appointments %}
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <table class="table table-bordered">
+                        <thead class="thead-light">
+                            <tr>
+                                <th>Patient Name</th>
+                                <th>Symptoms</th>
+                                <th>Previously Assigned Doctor</th>
+                                <th>Reassign Doctor</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for appt in denied_appointments %}
+                                <tr>
+                                    <td>{{ appt.first_name }} {{ appt.last_name }}</td>
+                                    <td>{{ appt.symptoms }}</td>
+                                    <td>Dr. {{ appt.doctor.user.get_full_name }}</td>
+                                    <td>
+                                        <form method="post">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="appointment_id" value="{{ appt.id }}">
+                                            <select name="doctor" required class="form-control">
+                                                <option value="" disabled selected>Select Doctor</option>
+                                                {% for doc in doctors %}
+                                                    <option value="{{ doc.id }}">
+                                                        Dr. {{ doc.user.get_full_name }} ({{ doc.department.name }})
+                                                    </option>
+                                                {% endfor %}
+                                            </select>
+                                            <input type="date" name="appointment_date" class="form-control mt-2" required>
+                                            <input type="time" name="appointment_time" class="form-control mt-2" required>
+                                            <button type="submit" class="btn btn-warning btn-sm mt-2">Reassign</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="alert alert-info">No denied appointments to reassign.</div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

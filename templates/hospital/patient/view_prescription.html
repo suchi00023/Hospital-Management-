@@ -1,0 +1,16 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Prescription Details{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h3>Prescription Details</h3>
+    <p><strong>Date:</strong> {{ prescription.created_at|date:"M d, Y" }}</p>
+    <p><strong>Doctor:</strong> Dr. {{ prescription.doctor.user.get_full_name }}</p>
+    <p><strong>Patient:</strong> {{ prescription.patient.user.get_full_name }}</p>
+    <hr>
+    <p><strong>Diagnosis:</strong> {{ prescription.diagnosis }}</p>
+    <p><strong>Medicines:</strong><br>{{ prescription.medicines|linebreaks }}</p>
+    <p><strong>Instructions:</strong><br>{{ prescription.instructions|linebreaks }}</p>
+</div>
+{% endblock %}

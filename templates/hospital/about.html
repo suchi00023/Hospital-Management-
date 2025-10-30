@@ -1,0 +1,93 @@
+{% extends 'hospital/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<!-- Hero Section -->
+<section class="py-5 text-dark" style="background: url('{% static 'images/about/hospital_banner.jpg' %}') center/cover no-repeat;">
+  <div class="container text-center py-5">
+    <h1 class="display-4 fw-bold">About Our Hospital</h1>
+    <p class="lead">Delivering trusted healthcare with compassion, innovation, and excellence.</p>
+  </div>
+</section>
+
+<!-- Who We Are -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4">
+        <img src="{% static 'images/about/OIP.jpeg' %}" 
+             alt="Hospital Building" 
+             class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h2 class="mb-3 text-primary">Who We Are</h2>
+        <p class="text-muted">
+          Our hospital is committed to delivering world-class healthcare services with compassion and innovation. 
+          With a team of highly skilled doctors, state-of-the-art facilities, and a patient-first philosophy, 
+          we ensure quality care at affordable prices.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section class="py-5">
+  <div class="container">
+    <div class="row text-center">
+      <div class="col-md-6 mb-4">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <img src="{% static 'images/bg/mission.jpeg' %}" alt="Mission" width="70" height="70" class="mb-3">
+          <h4 class="text-primary">Our Mission</h4>
+          <p class="text-muted">To provide affordable, accessible, and quality healthcare for all, ensuring compassion at every step of the journey.</p>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="p-4 bg-white shadow-sm rounded h-100">
+          <img src="{% static 'images/bg/vis.jpeg' %}" alt="Vision" width="70" height="70" class="mb-3">
+          <h4 class="text-primary">Our Vision</h4>
+          <p class="text-muted">To be the most trusted and innovative healthcare provider in the region, setting benchmarks in medical excellence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5 text-primary">Why Choose Us?</h2>
+    <div class="row text-center">
+      <div class="col-md-3 mb-4">
+        <div class="p-4 shadow-sm bg-white rounded h-100">
+          <i class="fas fa-ambulance fa-3x text-danger mb-3"></i>
+          <h5>24x7 Emergency</h5>
+          <p class="text-muted">Round-the-clock trauma and emergency care with rapid response units.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="p-4 shadow-sm bg-white rounded h-100">
+          <i class="fas fa-vials fa-3x text-success mb-3"></i>
+          <h5>Certified Labs</h5>
+          <p class="text-muted">NABH & NABL accredited labs ensuring accurate and reliable diagnostics.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="p-4 shadow-sm bg-white rounded h-100">
+          <i class="fas fa-robot fa-3x text-primary mb-3"></i>
+          <h5>Advanced Technology</h5>
+          <p class="text-muted">Robotic and minimally invasive surgeries with world-class infrastructure.</p>
+        </div>
+      </div>
+      <div class="col-md-3 mb-4">
+        <div class="p-4 shadow-sm bg-white rounded h-100">
+          <i class="fas fa-user-md fa-3x text-warning mb-3"></i>
+          <h5>Expert Specialists</h5>
+          <p class="text-muted">A strong team of 200+ experienced doctors across 20+ departments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

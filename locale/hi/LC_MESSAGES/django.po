@@ -1,0 +1,7 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: hi\n"
+
+msgid "Welcome to Green X Hospital"
+msgstr "ग्रीन एक्स अस्पताल में आपका स्वागत है"

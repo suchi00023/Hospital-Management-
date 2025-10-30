@@ -1,0 +1,17 @@
+{% extends 'hospital/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5 text-center">
+    <div class="card shadow-lg border-0 p-4" style="max-width: 500px; margin: auto;">
+        
+        <h2 class="text-success">Appointment Booked Successfully!</h2>
+        <p class="text-muted mt-3">
+            Your appointment has been booked. We will contact you soon with confirmation details.
+        </p>
+        <a href="{% url 'book_appointment' %}" class="btn btn-primary mt-3">
+            <i class="fas fa-calendar-plus"></i> Book Another Appointment
+        </a>
+    </div>
+</div>
+{% endblock %}

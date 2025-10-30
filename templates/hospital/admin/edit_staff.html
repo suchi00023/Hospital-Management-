@@ -1,0 +1,18 @@
+{% extends 'hospital/admin_base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <h3 class="text-warning">
+        {% if form.instance.pk %} Edit Staff {% else %} Add Staff {% endif %}
+    </h3>
+    <form method="post" class="shadow p-4 bg-white rounded">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">
+            {% if form.instance.pk %} Update {% else %} Add {% endif %}
+        </button>
+        <a href="{% url 'manage_staff' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+
+{% endblock %}

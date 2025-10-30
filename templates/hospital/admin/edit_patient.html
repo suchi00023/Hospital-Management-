@@ -1,0 +1,18 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+
+{% block title %}Edit Patient{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Edit Patient - {{ patient.user.get_full_name }}</h2>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="btn btn-primary">Save Changes</button>
+        <a href="{% url 'manage_patients' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

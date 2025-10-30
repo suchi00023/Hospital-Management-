@@ -1,0 +1,19 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Appointment Details</h2>
+    <p><strong>ID:</strong> A-{{ appointment.id }}</p>
+    <p><strong>Patient Name:</strong> {{ appointment.first_name }} {{ appointment.last_name }}</p>
+    <p><strong>DOB:</strong> {{ appointment.dob }}</p>
+    <p><strong>Gender:</strong> {{ appointment.gender }}</p>
+    <p><strong>Blood Group:</strong> {{ appointment.blood_group|default:"-" }}</p>
+    <p><strong>Contact:</strong> {{ appointment.contact }}</p>
+    <p><strong>Email:</strong> {{ appointment.email }}</p>
+    <p><strong>Address:</strong> {{ appointment.address }}</p>
+    <p><strong>Department:</strong> {{ appointment.department.name }}</p>
+    <p><strong>Symptoms:</strong> {{ appointment.symptoms }}</p>
+
+    <a href="{% url 'manage_appointments' %}" class="btn btn-secondary">Back</a>
+</div>
+{% endblock %}

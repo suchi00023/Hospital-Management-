@@ -1,0 +1,52 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab Services</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+  <div class="text-center mb-5">
+    <i class="fas fa-vials fa-3x text-danger mb-3"></i>
+    <h2 class="text-danger">Diagnostic Labs</h2>
+    <p class="text-muted">Accurate & Reliable Medical Testing</p>
+  </div>
+
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6 mb-4">
+      <img src="{% static 'images/ser/lab.jpeg' %}" alt="Lab" class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-6">
+      <p>
+        Our diagnostic laboratories are NABL accredited, equipped with state-of-the-art 
+        machines for pathology, biochemistry, microbiology, and imaging services. 
+      </p>
+      <ul class="list-unstyled">
+        <li><i class="fas fa-check-circle text-danger"></i> 24x7 Emergency Testing</li>
+        <li><i class="fas fa-check-circle text-danger"></i> Advanced pathology & imaging</li>
+        <li><i class="fas fa-check-circle text-danger"></i> Automated sample processing</li>
+        <li><i class="fas fa-check-circle text-danger"></i> Accurate reports delivered digitally</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="bg-white p-4 rounded shadow">
+    <h4>Benefits</h4>
+    <p>
+      Patients receive reliable results quickly, helping doctors make faster clinical 
+      decisions. Our labs also support preventive health check-up packages.
+    </p>
+  </div>
+
+  <div class="mt-4">
+    <a href="{% url 'home' %}" class="btn btn-outline-danger">&larr; Back to Home</a>
+  </div>
+</div>
+
+</body>
+</html>

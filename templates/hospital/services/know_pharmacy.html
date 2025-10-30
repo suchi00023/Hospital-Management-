@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pharmacy Services</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    .icon-box i { font-size: 1.5rem; color: #007bff; margin-right: 10px; }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+
+  <!-- Header -->
+  <div class="text-center mb-5">
+    <i class="fas fa-pills fa-3x text-primary mb-3"></i>
+    <h2 class="text-primary">Pharmacy</h2>
+    <p class="text-muted">24x7 Access to Quality Medicines</p>
+  </div>
+
+  <!-- Content -->
+  <div class="row align-items-center mb-5">
+    <div class="col-md-6 mb-4">
+      <img src="{% static 'images/ser/pharma.jpeg' %}" alt="Pharmacy" class="img-fluid rounded shadow">
+    </div>
+    <div class="col-md-6">
+      <p>
+        Our in-house pharmacy operates round the clock, ensuring patients and visitors 
+        have timely access to genuine and affordable medicines. With computerized systems 
+        for quick dispensing, we reduce waiting time and errors. 
+      </p>
+      <ul class="list-unstyled">
+        <li class="icon-box"><i class="fas fa-check-circle"></i> Verified suppliers & genuine medicines</li>
+        <li class="icon-box"><i class="fas fa-check-circle"></i> Expert pharmacists available for consultation</li>
+        <li class="icon-box"><i class="fas fa-check-circle"></i> Availability of rare and emergency drugs</li>
+        <li class="icon-box"><i class="fas fa-check-circle"></i> Affordable pricing with transparent billing</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Benefits -->
+  <div class="bg-white p-4 rounded shadow">
+    <h4 class="mb-3">Why Our Pharmacy?</h4>
+    <p>
+      Unlike regular drug stores, our pharmacy is integrated with the hospital system, 
+      ensuring real-time prescription updates, minimized risk of errors, and immediate 
+      availability of critical medicines. 
+    </p>
+  </div>
+
+  <div class="mt-4">
+    <a href="{% url 'home' %}" class="btn btn-outline-primary">&larr; Back to Home</a>
+  </div>
+</div>
+
+</body>
+</html>

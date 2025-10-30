@@ -1,0 +1,57 @@
+{% extends "hospital/doctor_base.html" %}
+{% block title %}My Appointments{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <h3 class="mb-3">My Appointments</h3>
+
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Patient</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for app in appointments %}
+            <tr>
+                <td>{{ app.first_name }} {{ app.last_name }}</td>
+                <td>{{ app.appointment_date }}</td>
+                <td>{{ app.appointment_time }}</td>
+                <td>
+                    <span class="badge 
+                        {% if app.status == 'approved' %}badge-primary
+                        {% elif app.status == 'completed' %}badge-success
+                        {% elif app.status == 'reschedule_requested' %}badge-warning
+                        {% else %}badge-secondary{% endif %}">
+                        {{ app.get_status_display }}
+                    </span>
+                </td>
+                <td>
+                    {% if app.status == "approved" %}
+                        <!-- Complete Appointment -->
+                        <a href="{% url 'doctor_update_appointment_status' app.id 'completed' %}" 
+                           class="btn btn-sm btn-success">Complete</a>
+
+                        <!-- Deny with reason -->
+                        <form method="POST" action="{% url 'doctor_deny_appointment' %}" class="d-inline">
+                            {% csrf_token %}
+                            <input type="hidden" name="appointment_id" value="{{ app.id }}">
+                            <input type="text" name="reason" placeholder="Reason" required class="form-control form-control-sm mb-1">
+                            <button type="submit" class="btn btn-sm btn-danger">Deny</button>
+                        </form>
+                    {% endif %}
+                </td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="5" class="text-muted">No appointments found.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

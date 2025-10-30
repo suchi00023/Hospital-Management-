@@ -1,0 +1,24 @@
+{% extends 'hospital/admin_base.html' %}
+
+{% block content %}
+<div class="container py-4">
+    <h2 class="mb-4">Patient Details</h2>
+
+    <div class="card shadow-sm p-3 mb-3">
+        <p><strong>ID:</strong> P-{{ patient.id }}</p>
+        <p><strong>Name:</strong> {{ patient.user.get_full_name|default:"N/A" }}</p>
+        <p><strong>Age:</strong> {{ patient.age|default:"-" }}</p>
+        <p><strong>Gender:</strong> {{ patient.gender|default:"-" }}</p>
+        <p><strong>Blood Group:</strong> {{ patient.blood_group|default:"-" }}</p>
+        <p><strong>Phone:</strong> {{ patient.user.phone|default:"-" }}</p>
+        <p><strong>Email:</strong> {{ patient.user.email|default:"-" }}</p>
+        <p><strong>Date Joined:</strong> {{ patient.user.date_joined|date:"d M Y" }}</p>
+    </div>
+
+    <div class="d-flex gap-2">
+        <a href="{% url 'edit_patient' patient.id %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'manage_patients' %}" class="btn btn-secondary">Back</a>
+    </div>
+</div>
+{% endblock %}
+

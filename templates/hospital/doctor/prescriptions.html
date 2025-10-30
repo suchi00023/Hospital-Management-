@@ -1,0 +1,38 @@
+{% extends 'hospital/base.html' %}
+{% load static %}
+
+{% block title %}Create Prescription{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Create Prescription for {{ appointment.patient.user.get_full_name }}</h2>
+    <p class="text-muted">
+        Appointment Date: {{ appointment.date|date:"M d, Y" }} at {{ appointment.time|time:"h:i A" }}
+    </p>
+
+    <div class="card shadow">
+        <div class="card-body">
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="diagnosis">Diagnosis</label>
+                    <textarea name="diagnosis" id="diagnosis" class="form-control" rows="3" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="medicines">Medicines</label>
+                    <textarea name="medicines" id="medicines" class="form-control" rows="4" placeholder="List medicines and dosages" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="instructions">Additional Instructions</label>
+                    <textarea name="instructions" id="instructions" class="form-control" rows="3"></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Save Prescription</button>
+                <a href="{% url 'doctor_appointments' %}" class="btn btn-secondary">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

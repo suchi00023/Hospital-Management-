@@ -1,0 +1,74 @@
+{% extends "hospital/admin_base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2>Add Doctor</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <!-- Username -->
+        <div class="form-group mb-3">
+            <label for="id_username">Username</label>
+            <input type="text" name="username" id="id_username" class="form-control" required>
+        </div>
+
+
+        <!-- Password -->
+        <div class="form-group mb-3">
+            <label for="id_password">Password</label>
+            <input type="password" name="password" id="id_password" class="form-control" required>
+        </div>
+
+        <!-- Confirm Password -->
+        <div class="form-group mb-3">
+            <label for="id_confirm_password">Confirm Password</label>
+            <input type="password" name="confirm_password" id="id_confirm_password" class="form-control" required>
+        </div>
+
+        
+        <!-- Department -->
+<select name="department" id="id_department" class="form-control" required>
+    <option value="">-- Select Department --</option>
+    <option value="Cardiology">Cardiology</option>
+    <option value="Neurology">Neurology</option>
+    <option value="Orthopedics">Orthopedics</option>
+    <option value="Pediatrics">Pediatrics</option>
+    <option value="Dermatology">Dermatology</option>
+    <option value="Oncology">Oncology</option>
+</select>
+
+        <!-- Qualification -->
+        <div class="form-group mb-3">
+            <label for="id_qualification">Qualification</label>
+            <input type="text" name="qualification" id="id_qualification" class="form-control" required>
+        </div>
+
+        <!-- Experience -->
+        <div class="form-group mb-3">
+            <label for="id_experience">Experience (Years)</label>
+            <input type="number" name="experience" id="id_experience" class="form-control" required>
+        </div>
+
+        <!-- Photo -->
+        <div class="form-group mb-3">
+            <label for="id_photo">Photo</label>
+            <input type="file" name="photo" id="id_photo" class="form-control">
+        </div>
+
+        <!-- Bio -->
+        <div class="form-group mb-3">
+            <label for="id_bio">Bio</label>
+            <textarea name="bio" id="id_bio" class="form-control" rows="4" placeholder="Write a short bio about the doctor"></textarea>
+        </div>
+
+        <!-- Availability -->
+        <div class="form-group mb-3">
+            <label for="id_availability">Availability</label>
+            <textarea name="availability" id="id_availability" class="form-control" rows="3" placeholder="e.g., Mon-Fri, 10AM - 4PM"></textarea>
+        </div>
+
+        <!-- Buttons -->
+        <button type="submit" class="btn btn-success">Save</button>
+        <a href="{% url 'manage_doctors' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+</div>
+{% endblock %}

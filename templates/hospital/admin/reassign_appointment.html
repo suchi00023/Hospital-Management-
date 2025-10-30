@@ -1,0 +1,39 @@
+{% extends 'hospital/base.html' %}
+
+{% block title %}Reassign Appointment{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-body">
+                    <h3 class="card-title mb-4">Reassign Appointment</h3>
+
+                    <p>
+                        Patient: <strong>{{ appointment.first_name }} {{ appointment.last_name }}</strong><br>
+                        Department: <strong>{{ appointment.department.name }}</strong><br>
+                        Previous Status: <strong>{{ appointment.get_status_display }}</strong>
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mb-3">
+                            <label for="doctor" class="form-label">Select Doctor</label>
+                            <select class="form-control" id="doctor" name="doctor" required>
+                                <option value="" disabled selected>Select Doctor</option>
+                                {% for doctor in doctors %}
+                                    <option value="{{ doctor.id }}">Dr. {{ doctor.user.get_full_name }} ({{ doctor.department.name }})</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Reassign Doctor</button>
+                        <a href="{% url 'assign_appointments' %}" class="btn btn-secondary">Cancel</a>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

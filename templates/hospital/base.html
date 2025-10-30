@@ -1,0 +1,117 @@
+{% load static i18n %}
+<!DOCTYPE html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% trans "Green X Hospital" %}</title>
+
+  <!-- Bootstrap & FontAwesome -->
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+  <link rel="stylesheet" href="{% static 'css/index.css' %}">
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar bg-dark text-light py-1">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+      <div><strong><h5>{% trans "Green X Hospital" %}</h5></strong></div>
+      <div class="d-flex align-items-center">
+        <small><i class="fas fa-phone-alt text-danger mr-1"></i> +91-8637226487</small>
+        &nbsp;&nbsp;&nbsp;
+        <small><i class="fas fa-envelope text-primary mr-1"></i> support@greenxhospital.com</small>
+        &nbsp;&nbsp;&nbsp;
+        <small><i class="fas fa-clock text-success mr-1"></i> {% trans "8:00 AM - 10:00 PM" %}</small>
+
+        <!-- Language Switcher -->
+        <form action="{% url 'set_language' %}" method="post" class="ml-3">
+          {% csrf_token %}
+          {% get_current_language as LANGUAGE_CODE %}
+          <select name="language" onchange="this.form.submit()" class="form-control form-control-sm">
+            <option value="en" {% if LANGUAGE_CODE == 'en' %}selected{% endif %}>English</option>
+            <option value="hi" {% if LANGUAGE_CODE == 'hi' %}selected{% endif %}>हिन्दी</option>
+            <option value="od" {% if LANGUAGE_CODE == 'od' %}selected{% endif %}>ଓଡିଆ</option>
+          </select>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand" href="{% url 'home' %}">{% trans "Green X Hospital" %}</a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#mainNavbar">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="mainNavbar">
+        <ul class="navbar-nav ml-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">{% trans "Home" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'about' %}">{% trans "About Us" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="#doctors">{% trans "Doctors" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="#services">{% trans "Services" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'gallery' %}">{% trans "Gallery" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">{% trans "Testimonials" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">{% trans "Contact" %}</a></li>
+          <li class="nav-item">
+            <a class="nav-link btn btn-primary text-white ml-2 px-3" href="{% url 'book_appointment' %}">
+              {% trans "Book" %}
+            </a>
+          </li>
+
+          {% if user.is_authenticated %}
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" id="userDropdown" data-toggle="dropdown">
+              <i class="fas fa-user-circle"></i> {{ user.get_full_name|default:user.username }}
+            </a>
+            <div class="dropdown-menu dropdown-menu-right">
+              {% if user.role == 'admin' %}
+                <a class="dropdown-item" href="{% url 'admin_dashboard' %}">{% trans "Admin Dashboard" %}</a>
+              {% elif user.role == 'doctor' %}
+                <a class="dropdown-item" href="{% url 'doctor_dashboard' %}">{% trans "Doctor Dashboard" %}</a>
+              {% elif user.role == 'staff' %}
+                <a class="dropdown-item" href="{% url 'staff_dashboard' %}">{% trans "Staff Dashboard" %}</a>
+              {% elif user.role == 'patient' %}
+                <a class="dropdown-item" href="{% url 'patient_dashboard' %}">{% trans "My Dashboard" %}</a>
+              {% endif %}
+              <div class="dropdown-divider"></div>
+              <a class="dropdown-item" href="{% url 'logout' %}">{% trans "Logout" %}</a>
+            </div>
+          </li>
+          {% else %}
+          <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">{% trans "Login" %}</a></li>
+          <li class="nav-item"><a class="nav-link" href="{% url 'register' %}">{% trans "Register" %}</a></li>
+          {% endif %}
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="py-4">
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-3">
+    <div class="container text-center">
+      <p><strong>{% trans "Green X Hospital" %}</strong> | {% trans "Near OUTR College, Khandagiri, Bhubaneswar, Odisha" %}</p>
+      <p><i class="fas fa-phone-alt"></i> +91-8637226487 | <i class="fas fa-envelope"></i> support@greenxhospital.com</p>
+      <p>
+        <a href="#">{% trans "Google Maps" %}</a> |
+        <a href="#">{% trans "Facebook" %}</a> |
+        <a href="#">{% trans "Twitter" %}</a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- JS Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+  {% block scripts %}{% endblock %}
+
+</body>
+</html>

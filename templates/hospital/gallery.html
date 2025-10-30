@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery - Hospital</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f8f9fa;
+    }
+    .gallery-title {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 30px;
+      text-align: center;
+      color: #007bff;
+    }
+    .gallery-img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 8px;
+      transition: transform 0.3s ease;
+    }
+    .gallery-img:hover {
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body>
+  <section class="py-5">
+    <div class="container">
+      <h2 class="gallery-title">Our Hospital Gallery</h2>
+      <div class="row">
+        
+        <!-- Example Images -->
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-1.jpg' %}" alt="Hospital" class="gallery-img shadow">
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-2.jpg' %}" alt="ICU" class="gallery-img shadow">
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-4.jpg' %}" alt="Lab" class="gallery-img shadow">
+        </div>
+
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-6.jpg' %}" alt="Operation Theater" class="gallery-img shadow">
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-7.jpg' %}" alt="Pharmacy" class="gallery-img shadow">
+        </div>
+        <div class="col-md-4 mb-4">
+          <img src="{% static 'images/blog/blog-8.jpg' %}" alt="Doctors Team" class="gallery-img shadow">
+        </div>
+    <a href="{% url 'home' %}" class="btn btn-outline-primary mt-3">&larr; Back to Home</a>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

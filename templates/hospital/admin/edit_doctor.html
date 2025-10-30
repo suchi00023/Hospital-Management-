@@ -1,0 +1,81 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+
+{% block title %}Edit Doctor{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <h2>Edit Doctor: Dr. {{ doctor.user.get_full_name }}</h2>
+    
+    <div class="card shadow p-4 mt-3">
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            
+            <!-- Username -->
+            <div class="mb-3">
+                <label class="form-label">Username</label>
+                {{ form.username }}
+                {{ form.username.errors }}
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                {{ form.email }}
+                {{ form.email.errors }}
+            </div>
+
+            <!-- Password (optional) -->
+            <div class="mb-3">
+                <label class="form-label">Password (Leave blank to keep current)</label>
+                {{ form.password }}
+                {{ form.password.errors }}
+            </div>
+
+            <div class="mb-3">
+                <label class="form-label">Confirm Password</label>
+                {{ form.confirm_password }}
+                {{ form.confirm_password.errors }}
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                <label class="form-label">Department</label>
+                {{ form.department }}
+                {{ form.department.errors }}
+            </div>
+
+            <!-- Qualification -->
+            <div class="mb-3">
+                <label class="form-label">Qualification</label>
+                {{ form.qualification }}
+                {{ form.qualification.errors }}
+            </div>
+
+            <!-- Experience -->
+            <div class="mb-3">
+                <label class="form-label">Experience</label>
+                {{ form.experience }}
+                {{ form.experience.errors }}
+            </div>
+
+          
+            <!-- Photo -->
+            <div class="mb-3">
+                <label class="form-label">Photo</label><br>
+                {% if doctor.photo %}
+                    <img src="{{ doctor.photo.url }}" width="80" height="80" class="mb-2 rounded-circle"><br>
+                {% endif %}
+                {{ form.photo }}
+                {{ form.photo.errors }}
+            </div>
+            
+            <button type="submit" class="btn btn-success">
+                <i class="fas fa-save me-1"></i> Save Changes
+            </button>
+            <a href="{% url 'manage_doctors' %}" class="btn btn-secondary">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

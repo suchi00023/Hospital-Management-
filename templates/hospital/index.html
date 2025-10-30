@@ -1,0 +1,333 @@
+{% extends 'hospital/base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Slider -->
+<div id="mainSlider" class="carousel slide" data-ride="carousel">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="{% static 'images/about/bg_1.jpg' %}" class="d-block w-100" alt="Slide 1">
+      <div class="carousel-caption text-left">
+        <h2>Book Appointment Online</h2>
+        <p>Quick and Easy Scheduling with our specialists</p>
+        <a href="{% url 'know_more' %}" class="btn btn-primary">Know More</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'images/about/bg_2.jpg' %}" class="d-block w-100" alt="Slide 2">
+      <div class="carousel-caption text-left">
+        <h2>24x7 Emergency Services</h2>
+        <p>Round-the-clock care when you need it the most</p>
+        <a href="{% url 'know_more' %}" class="btn btn-primary">Know More</a>
+      </div>
+    </div>
+    <div class="carousel-item">
+      <img src="{% static 'images/about/bg_1.jpeg' %}" class="d-block w-100" alt="Slide 3">
+      <div class="carousel-caption text-left">
+        <h2>Modern Operation Theatres</h2>
+        <p>Equipped with state-of-the-art surgical technology</p>
+        <a href="{% url 'know_more' %}" class="btn btn-primary">Know More</a>
+      </div>
+    </div>
+  </div>
+  <a class="carousel-control-prev" href="#mainSlider" role="button" data-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </a>
+  <a class="carousel-control-next" href="#mainSlider" role="button" data-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </a>
+</div>
+
+<!-- Services -->
+<section id="services" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Services</h2>
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="service-card" style="background-image: url('{% static 'images/ser/pharma.jpeg' %}');">
+          <h4>Pharmacy</h4>
+          <p>24x7 in-house medicine availability.</p>
+          <a href="{% url 'know_pharmacy' %}" class="btn btn-sm btn-dark">Know More</a>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="service-card" style="background-image: url('{% static 'images/ser/lab.jpeg' %}');">
+          <h4>Lab Tests</h4>
+          <p>Modern diagnostic labs and pathology.</p>
+          <a href="{% url 'know_lab' %}" class="btn btn-sm btn-dark">Know More</a>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="service-card" style="background-image: url('{% static 'images/ser/icu.jpeg' %}');">
+          <h4>ICU</h4>
+          <p>Critical care with expert staff.</p>
+          <a href="{% url 'know_icu' %}" class="btn btn-sm btn-dark">Know More</a>
+        </div>
+      </div>
+      <div class="col-md-6 mb-4">
+        <div class="service-card" style="background-image: url('{% static 'images/ser/ambu.jpeg' %}');">
+          <h4>Ambulance</h4>
+          <p>Quick emergency response units available.</p>
+          <a href="{% url 'know_ambulance' %}" class="btn btn-sm btn-dark">Know More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Mission & Vision -->
+<section id="mission-vision" class="py-7 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-5">Mission & Vision</h2>
+    <div class="row">
+      
+      <!-- Mission -->
+      <div class="col-md-6 mb-5">
+        <div class="card shadow-sm border-0 h-100 d-flex flex-row align-items-center p-3">
+          <img src="{% static 'images/bg/mission.jpeg' %}" alt="Mission" width="80" height="80" class="rounded mr-3">
+          <div>
+            <h4 class="text-dark">Our Mission</h4>
+            <p class="text-muted mb-0">To provide affordable, quality care to all patients with compassion.</p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Vision -->
+      <div class="col-md-6 mb-5">
+        <div class="card shadow-sm border-0 h-100 d-flex flex-row align-items-center p-3">
+          <img src="{% static 'images/bg/vis.jpeg' %}" alt="Vision" width="80" height="80" class="rounded mr-3">
+          <div>
+            <h4 class="text-dark">Our Vision</h4>
+            <p class="text-muted mb-0">To become a top trusted healthcare provider in the region.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- Departments -->
+<h2 class="section-title text-center mb-5">Departments</h2>
+<div id="departments" class="container">
+  <div class="row">
+    <div class="col-md-6 mb-4">
+      <div class="department-box" style="background-image: url('{% static 'images/bg/ent.jpeg' %}');">
+        <div class="overlay"></div>
+        <div class="content">
+          <h6>ENT</h6>
+          <p>Ear, Nose, Throat care and surgeries.</p>
+          <a href="{% url 'know_ent' %}" class="btn btn-sm btn-light">Know More</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6 mb-4">
+      <div class="department-box" style="background-image: url('{% static 'images/bg/eye.jpeg' %}');">
+        <div class="overlay"></div>
+        <div class="content">
+          <h6>Eye Care</h6>
+          <p>Vision and ophthalmology services.</p>
+          <a href="{% url 'know_eye' %}" class="btn btn-sm btn-light">Know More</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Doctors -->
+<section id="doctors" class="py-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Our Doctors</h2>
+    <div class="row">
+      {% for doctor in doctors %}
+      <div class="col-md-3 text-center mb-4">
+        <img src="{{ doctor.photo.url }}" alt="Dr. {{ doctor.user.get_full_name }}" class="doctor-img">
+        <h5>Dr. {{ doctor.user.get_full_name }}</h5>
+        <p>{{ doctor.specialization }}</p>
+        <p>{{ doctor.experience }}+ years experience</p>
+        <!-- Redirect to book appointment page with doctor id -->
+        <a href="{% url 'book_appointment' %}?doctor_id={{ doctor.id }}" 
+           class="btn btn-sm btn-outline-primary">
+          Book Appointment
+        </a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+
+<!-- Testimonials -->
+<section id="testimonials" class="py-5 bg-light">
+  <div class="container">
+    <h2 class="text-center mb-4">Patient Testimonials</h2>
+    <div class="row">
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/blog/men.jpg' %}" class="testimonial-img">
+        <p>"Dr. Surendra treated me very well. Highly recommend!"</p>
+        <small>- Rajesh Kumar</small>
+      </div>
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/blog/women.jpeg' %}" class="testimonial-img">
+        <p>"Hospital is clean and staff is polite."</p>
+        <small>- Anita Mehta</small>
+      </div>
+      <div class="col-md-4 text-center">
+        <img src="{% static 'images/blog/men1.jpeg' %}" class="testimonial-img">
+        <p>"Booking was very smooth and easy online."</p>
+        <small>- Karan Patel</small>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Awards & Achievements -->
+<section class="py-5 bg-white" id="awards">
+  <div class="container">
+    <h2 class="text-center mb-5 text-dark">Our Achievements</h2>
+    <div class="row text-center">
+      <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded bg-light">
+          <i class="fas fa-trophy fa-3x text-warning mb-3"></i>
+          <h5>Best Hospital Award 2024</h5>
+          <p class="text-muted">Recognized as the best multi-specialty hospital in the region.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded bg-light">
+          <i class="fas fa-certificate fa-3x text-success mb-3"></i>
+          <h5>NABL Accredited Labs</h5>
+          <p class="text-muted">Internationally certified labs for trusted diagnostic services.</p>
+        </div>
+      </div>
+      <div class="col-md-4 mb-4">
+        <div class="p-4 shadow-sm rounded bg-light">
+          <i class="fas fa-star fa-3x text-danger mb-3"></i>
+          <h5>10,000+ Happy Patients</h5>
+          <p class="text-muted">A legacy of compassionate care and successful treatments.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Innovation & Technology -->
+<section class="py-5 bg-light" id="innovation">
+  <div class="container">
+    <h2 class="text-center mb-5 text-dark">Innovation at Our Hospital</h2>
+    <div class="row align-items-center">
+      <div class="col-md-6 mb-4">
+        <img src="{% static 'images/bg/oip.webp' %}" alt="Innovation" class="img-fluid rounded shadow">
+      </div>
+      <div class="col-md-6">
+        <h4 class="mb-3">Cutting-edge Medical Technology</h4>
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="fas fa-check-circle text-success"></i> Robotic-assisted surgeries</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success"></i> AI-powered diagnostics</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success"></i> 3D Imaging and Scans</li>
+          <li class="mb-2"><i class="fas fa-check-circle text-success"></i> Smart ICU monitoring systems</li>
+        </ul>
+        <p class="text-muted">We continuously invest in the latest technology to ensure better precision, faster recovery, and world-class care for every patient.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- Styles -->
+<style>
+  /* Make carousel controls black */
+  .carousel-control-prev-icon,
+  .carousel-control-next-icon {
+    background-image: none; /* remove default icon */
+    background-color: rgb(56, 66, 174); /* black background */
+    mask-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 8 8'%3E%3Cpath d='M5.5 0L4.086 1.414 7.172 4.5 4.086 7.586 5.5 9l5-5-5-5z'/%3E%3C/svg%3E");
+    -webkit-mask-image: url("data:image/svg+xml;charset=utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23000' viewBox='0 0 8 8'%3E%3Cpath d='M5.5 0L4.086 1.414 7.172 4.5 4.086 7.586 5.5 9l5-5-5-5z'/%3E%3C/svg%3E");
+    mask-repeat: no-repeat;
+    -webkit-mask-repeat: no-repeat;
+    mask-position: center;
+    -webkit-mask-position: center;
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .carousel-control-prev-icon {
+    transform: rotate(180deg); /* flip for prev */
+  }
+.service-card {
+  background-size: cover;
+  background-position: center;
+  padding: 80px 20px;
+  color: white;
+  border-radius: 8px;
+  position: relative;
+}
+.department-box {
+  height: 200px;
+  color: #fff;
+  border-radius: 8px;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  padding: 15px;
+}
+.department-box .overlay {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(34, 36, 38, 0.799);
+}
+.department-box .content {
+  position: relative;
+  z-index: 1;
+}
+.doctor-img {
+  width: 150px; height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.testimonial-img {
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+}
+.appointment-form .form-control {
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  box-shadow: none;
+}
+.appointment-form .form-control:focus {
+  border-color: #b1c4d9;
+  box-shadow: 0 0 6px rgba(0,123,255,.3);
+}
+.appointment-form .btn-primary {
+  border-radius: 30px;
+  font-weight: 500;
+}
+</style>
+
+<!-- JS for filtering doctors -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const departmentSelect = document.getElementById("departmentSelect");
+  const doctorSelect = document.getElementById("doctorSelect");
+  const doctorOptions = Array.from(doctorSelect.options);
+
+  departmentSelect.addEventListener("change", function () {
+    const selectedDept = this.value;
+    doctorSelect.innerHTML = '<option value="" disabled selected>Select Doctor</option>';
+    doctorOptions.forEach(opt => {
+      if (opt.dataset.department === selectedDept) {
+        doctorSelect.appendChild(opt);
+      }
+    });
+  });
+});
+</script>
+{% endblock %}

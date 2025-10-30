@@ -1,0 +1,105 @@
+{% extends 'hospital/admin_base.html' %}
+{% load static %}
+
+{% block title %}Manage Doctors{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Page Header -->
+    <div class="row mb-4">
+        <div class="col-md-6">
+            <h2 class="h4">Manage Doctors</h2>
+        </div>
+        <div class="col-md-6 text-right">   
+     </a>
+        </div>
+    </div>
+
+    <!-- Doctor Table -->
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Photo</th>
+                            <th>Name</th>
+                            <th>Department</th>
+                            <th>Qualification</th>
+                            <th>Experience</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for doctor in doctors %}
+                        <tr>
+                            <!-- Doctor Photo -->
+                            <td>
+                                {% if doctor.photo %}
+                                <img src="{{ doctor.photo.url }}" alt="{{ doctor.user.get_full_name }}" 
+                                     class="rounded-circle" width="40" height="40">
+                                {% else %}
+                                <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center" 
+                                     style="width: 40px; height: 40px;">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                {% endif %}
+                            </td>
+
+                            <!-- Doctor Details -->
+                            <td>Dr. {{ doctor.user.get_full_name }}</td>
+                            <td>{{ doctor.department.name }}</td>
+                            <td>{{ doctor.qualification }}</td>
+                            <td>{{ doctor.experience }}</td>
+
+                            <!-- Actions -->
+                            <td class="text-center">
+                                <!-- Delete Button -->
+                                <button class="btn btn-sm btn-danger" data-toggle="modal" data-target="#deleteDoctorModal{{ doctor.id }}">
+                                    <i class="fas fa-trash"></i> Delete
+                                </button>
+                            </td>
+                        </tr>
+
+                        <!-- Delete Doctor Modal -->
+                        <div class="modal fade" id="deleteDoctorModal{{ doctor.id }}" tabindex="-1" role="dialog" 
+                             aria-labelledby="deleteDoctorModalLabel{{ doctor.id }}" aria-hidden="true">
+                            <div class="modal-dialog" role="document">
+                                <div class="modal-content border-danger">
+                                    <div class="modal-header bg-danger text-white">
+                                        <h5 class="modal-title" id="deleteDoctorModalLabel{{ doctor.id }}">
+                                            Delete Doctor
+                                        </h5>
+                                        <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                                            <span aria-hidden="true">&times;</span>
+                                        </button>
+                                    </div>
+                                    <div class="modal-body">
+                                        Are you sure you want to delete 
+                                        <strong>Dr. {{ doctor.user.get_full_name }}</strong>?
+                                        <div class="alert alert-warning mt-2">
+                                            This action cannot be undone. All associated appointments and prescriptions will be affected.
+                                        </div>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="button" class="btn btn-secondary" data-dismiss="modal">Cancel</button>
+                                        <form method="post" action="{% url 'delete_doctor' doctor.id %}">
+                                            {% csrf_token %}
+                                            <button type="submit" class="btn btn-danger">Delete</button>
+                                        </form>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% empty %}
+                        <tr>
+                            <td colspan="6" class="text-center text-muted">No doctors found.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
